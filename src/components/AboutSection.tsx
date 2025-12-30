@@ -1,98 +1,84 @@
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { Square } from 'lucide-react';
-import hero2 from '@/assets/hero-2.jpg';
-
-const features = [
-  'Ideation and Conceptualization',
-  'Expert Design Consultation',
-  'Thorough Site Assessment',
-  'Curated Material Selection',
-  'Creative Design Evolution',
-  'Skilled Contract Management',
-  'Strategic Space Arrangement',
-  'Precision Architectural Sketches',
-  'Tailored Furniture Crafting',
-  'Artful Lighting Solutions',
-];
 
 const AboutSection = () => {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(sectionRef, { once: true, margin: '-10% 0px' });
+  const containerRef = useRef(null);
+  const isInView = useInView(containerRef, { once: true, margin: "-100px" });
+
+  const features = [
+    { title: "Premium Quality", desc: "Top-tier materials & finishes." },
+    { title: "Affordable Pricing", desc: "Luxury within your budget." },
+    { title: "End-to-End Execution", desc: "From design to handover." },
+    { title: "45-Day Delivery", desc: "On-time completion guarantee." }
+  ];
 
   return (
-    <section
-      id="about"
-      ref={sectionRef}
-      className="min-h-[auto] lg:min-h-screen flex items-center bg-background relative overflow-hidden py-24 lg:py-0"
-    >
-      {/* Vertical Strip */}
-      <div className="hidden lg:flex absolute left-0 top-0 bottom-0 w-24 bg-[#FAF9F6] items-center justify-center border-r border-gray-100 z-10">
-        <h2 className="-rotate-90 text-[#C5A572] font-display font-bold text-xs lg:text-sm xl:text-lg tracking-[0.15em] whitespace-nowrap uppercase">
-          Defining Workspace Elegance & Comfort Since 2006
-        </h2>
-      </div>
+    <section id="about" className="py-24 bg-cream relative overflow-hidden">
+      <div className="container-custom px-6 lg:px-16" ref={containerRef}>
 
-      <div className="container-custom px-6 lg:px-16 lg:pl-32 xl:pl-40">
-        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
 
-          {/* Left Column: Text Content */}
+          {/* Left: Content */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, ease: 'easeOut' }}
+            transition={{ duration: 0.8 }}
           >
-            <p className="font-body text-xs md:text-sm uppercase tracking-widest text-[#C5A572] mb-4 font-bold">
-              Defining Workspace Elegance & Comfort Since 2006
-            </p>
-            <div className="space-y-6 text-muted-foreground text-lg leading-relaxed mb-8 text-balance">
+            <div className="mb-8">
+              <p className="text-gold uppercase tracking-[0.2em] text-xs font-bold mb-4">Who We Are</p>
+              <h2 className="font-display text-4xl md:text-5xl lg:text-6xl text-wood-darkest leading-tight">
+                Transforming <br />
+                <span className="italic text-gold">Dreams</span> Into Reality
+              </h2>
+            </div>
+
+            <div className="space-y-6 text-muted-foreground text-lg leading-relaxed mb-12">
               <p>
-                <b>SREE COMFORTABLES Pvt. Ltd.</b> has established itself as a premier manufacturer and dealer of high-quality office furniture and interior solutions in Hyderabad.
+                <b>MVL Interio</b> is a premier interior design firm operating in <b>Vishakhapatnam</b> and <b>Hyderabad</b>. We specialize in creating affordable premium interiors that don't compromise on style or quality.
               </p>
               <p>
-                Operating from our state-of-the-art manufacturing facility in <b>Shakthipuram, Kukatpally</b>, we combine modern technology with expert craftsmanship to create tailored environments. From ergonomic workstations to luxurious executive cabins, we specialize in transforming offices into productive, stylish, and comfortable spaces that stand the test of time.
+                Whether it's a celebrity home in Vizag or a modern apartment in Nallagandla, our team ensures every inch of your space is utilized effectively and aesthetically. We bring your vision to life with precision and passion.
               </p>
             </div>
 
-            {/* Two-Column Feature List */}
-            <div className="grid sm:grid-cols-2 gap-y-4 gap-x-8">
-              {[
-                'Modular Office Workstations',
-                'Executive Cabin Interiors',
-                'Reception & Lobby Units',
-                'Meeting Room Solutions',
-                'Ergonomic Seating Systems',
-                'Custom Moulded Furniture',
-                'Turnkey Office Interiors',
-                'State-of-the-art Manufacturing'
-              ].map((feature, index) => (
-                <div key={index} className="flex items-center gap-3">
-                  <div className="w-1.5 h-1.5 bg-gold rounded-sm flex-shrink-0" /> {/* Custom bullet */}
-                  <span className="text-foreground/80 font-medium text-sm md:text-base">{feature}</span>
+            <div className="grid grid-cols-2 gap-8">
+              {features.map((feat, i) => (
+                <div key={i} className="border-l-2 border-gold/30 pl-4">
+                  <h4 className="font-display text-xl text-wood-darkest mb-1">{feat.title}</h4>
+                  <p className="text-sm text-muted-foreground">{feat.desc}</p>
                 </div>
               ))}
             </div>
           </motion.div>
 
-          {/* Right Column: Image */}
+          {/* Right: Abstract Composition / Image */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.9 }}
             animate={isInView ? { opacity: 1, scale: 1 } : {}}
-            transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
-            className="relative"
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="relative h-[600px] w-full hidden lg:block"
           >
-            <div className="relative aspect-[3/4] overflow-hidden rounded-sm">
-              <img
-                src={hero2}
-                alt="Interior Design Hyderabad"
-                className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-              />
+            {/* Main Image */}
+            <div className="absolute inset-x-8 inset-y-0 rounded-full overflow-hidden border-2 border-gold/20 p-2">
+              <div className="w-full h-full rounded-full overflow-hidden relative">
+                <img
+                  src="/residential/IMG_4260.webp"
+                  alt="Interior Detail"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-wood-darkest/10 mix-blend-multiply" />
+              </div>
             </div>
-            {/* Decorative Element - optional, matches style of high end sites */}
-            <div className="absolute -bottom-6 -right-6 w-24 h-24 bg-wood-darkest/5 -z-10 rounded-full blur-2xl" />
+
+            {/* Floating Stats Card */}
+            <div className="absolute top-1/2 -right-4 transform -translate-y-1/2 bg-white p-8 rounded-2xl shadow-strong max-w-[200px]">
+              <p className="font-display text-5xl text-gold mb-2">50+</p>
+              <p className="text-wood-darkest font-medium leading-snug">Projects Completed in Vizag & Hyd</p>
+            </div>
           </motion.div>
 
         </div>
+
       </div>
     </section>
   );

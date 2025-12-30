@@ -16,6 +16,7 @@ export default {
       fontFamily: {
         display: ['Playfair Display', 'serif'],
         body: ['Inter', 'sans-serif'],
+        sans: ['Inter', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -51,19 +52,23 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        // Re-mapping existing variable names to new Theme: "Urban Mineral"
+        // 'wood' -> 'slate/charcoal'
+        // 'gold' -> 'copper/terracotta'
+        // 'cream' -> 'cool white/grey'
         wood: {
-          light: "hsl(var(--wood-light))",
-          medium: "hsl(var(--wood-medium))",
-          dark: "hsl(var(--wood-dark))",
-          darkest: "hsl(var(--wood-darkest))",
+          light: "#F1F5F9",   // Slate 100
+          medium: "#64748B",  // Slate 500
+          dark: "#334155",    // Slate 700
+          darkest: "#0F172A", // Slate 900
         },
         cream: {
-          DEFAULT: "hsl(var(--cream))",
-          dark: "hsl(var(--cream-dark))",
+          DEFAULT: "#F8FAFC", // Slate 50
+          dark: "#E2E8F0",    // Slate 200
         },
         gold: {
-          DEFAULT: "hsl(var(--gold))",
-          light: "hsl(var(--gold-light))",
+          DEFAULT: "#D97706", // Amber/Copper 600
+          light: "#F59E0B",   // Amber 500
         },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
@@ -82,9 +87,10 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       boxShadow: {
-        soft: "var(--shadow-soft)",
-        medium: "var(--shadow-medium)",
-        strong: "var(--shadow-strong)",
+        soft: "0 4px 20px -2px rgba(0, 0, 0, 0.05)",
+        medium: "0 10px 40px -5px rgba(0, 0, 0, 0.1)",
+        strong: "0 20px 60px -10px rgba(0, 0, 0, 0.2)",
+        glow: "0 0 20px rgba(217, 119, 6, 0.3)",
       },
       keyframes: {
         "accordion-down": {
@@ -103,47 +109,27 @@ export default {
           "0%": { opacity: "0", transform: "translateY(-40px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
-        "fade-left": {
-          "0%": { opacity: "0", transform: "translateX(40px)" },
-          "100%": { opacity: "1", transform: "translateX(0)" },
-        },
-        "fade-right": {
-          "0%": { opacity: "0", transform: "translateX(-40px)" },
-          "100%": { opacity: "1", transform: "translateX(0)" },
-        },
-        "scale-in": {
-          "0%": { opacity: "0", transform: "scale(0.95)" },
-          "100%": { opacity: "1", transform: "scale(1)" },
-        },
-        "slide-up": {
-          "0%": { transform: "translateY(100%)" },
-          "100%": { transform: "translateY(0)" },
-        },
-        "reveal": {
+        "slide-left-reveal": {
           "0%": { clipPath: "inset(0 100% 0 0)" },
           "100%": { clipPath: "inset(0 0% 0 0)" },
         },
+        "zoom-out": {
+          "0%": { transform: "scale(1.2)" },
+          "100%": { transform: "scale(1)" },
+        },
         "float": {
           "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-20px)" },
-        },
-        "pulse-slow": {
-          "0%, 100%": { opacity: "1" },
-          "50%": { opacity: "0.5" },
+          "50%": { transform: "translateY(-10px)" },
         },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        "fade-up": "fade-up 0.8s ease-out forwards",
-        "fade-down": "fade-down 0.8s ease-out forwards",
-        "fade-left": "fade-left 0.8s ease-out forwards",
-        "fade-right": "fade-right 0.8s ease-out forwards",
-        "scale-in": "scale-in 0.6s ease-out forwards",
-        "slide-up": "slide-up 0.8s ease-out forwards",
-        "reveal": "reveal 1.2s ease-out forwards",
-        "float": "float 6s ease-in-out infinite",
-        "pulse-slow": "pulse-slow 3s ease-in-out infinite",
+        "fade-up": "fade-up 1s cubic-bezier(0.22, 1, 0.36, 1) forwards",
+        "fade-down": "fade-down 1s cubic-bezier(0.22, 1, 0.36, 1) forwards",
+        "slide-left-reveal": "slide-left-reveal 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards",
+        "zoom-out": "zoom-out 20s ease-out forwards",
+        "float": "float 5s ease-in-out infinite",
       },
     },
   },

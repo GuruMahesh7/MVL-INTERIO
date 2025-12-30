@@ -61,7 +61,7 @@ const TestimonialItem = ({ work, onClick }: { work: { id: number; title: string;
 
   return (
     <div
-      className="inline-block w-[280px] md:w-[350px] aspect-[4/3] flex-shrink-0 relative group overflow-hidden rounded-lg cursor-pointer bg-gray-100"
+      className="inline-block w-[280px] md:w-[350px] aspect-[4/3] flex-shrink-0 relative group overflow-hidden rounded-lg cursor-pointer bg-wood-light border border-border/10"
       onClick={onClick}
     >
       {!isLoaded && <Skeleton className="absolute inset-0 w-full h-full" />}

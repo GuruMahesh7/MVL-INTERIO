@@ -1,134 +1,82 @@
-import { useRef, useEffect } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
+import { useState, useEffect } from 'react';
 
 const HeroSection = () => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const text1Ref = useRef<HTMLHeadingElement>(null);
-  const text2Ref = useRef<HTMLHeadingElement>(null);
-  const imageRef = useRef<HTMLDivElement>(null);
+  const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
-    let ctx: gsap.Context;
-
-    // Defer animation to prioritize LCP
-    const timer = setTimeout(() => {
-      requestAnimationFrame(() => {
-        ctx = gsap.context(() => {
-          const tl = gsap.timeline();
-
-          // Initial Loading Animation
-          tl.fromTo(imageRef.current,
-            { scale: 1.2 },
-            { scale: 1, duration: 1.5, ease: 'power2.out' }
-          )
-            .fromTo([text1Ref.current, text2Ref.current],
-              { y: 100, opacity: 0, skewY: 10 },
-              { y: 0, opacity: 1, skewY: 0, duration: 1, stagger: 0.2, ease: 'power3.out' },
-              '<'
-            );
-
-          // Scroll Parallax
-          if (containerRef.current) {
-            gsap.to(text1Ref.current, {
-              xPercent: -20,
-              scrollTrigger: {
-                trigger: containerRef.current,
-                scrub: 1,
-                start: 'top top',
-              }
-            });
-            gsap.to(text2Ref.current, {
-              xPercent: 20,
-              scrollTrigger: {
-                trigger: containerRef.current,
-                scrub: 1,
-                start: 'top top',
-              }
-            });
-            gsap.to(imageRef.current, {
-              yPercent: 20,
-              scale: 1.1,
-              scrollTrigger: {
-                trigger: containerRef.current,
-                scrub: 1,
-                start: 'top top',
-              }
-            });
-          }
-        }, containerRef);
-      });
-    }, 100); // Small delay to allow main thread to clear LCP
-
-    return () => {
-      clearTimeout(timer);
-      if (ctx) ctx.revert();
-      ScrollTrigger.getAll().forEach(t => t.kill());
-    };
+    setIsLoaded(true);
   }, []);
 
   return (
     <section
       id="home"
-      ref={containerRef}
-      className="relative h-screen w-full overflow-hidden bg-cream"
+      className="relative min-h-screen w-full bg-background flex items-center pt-36 lg:pt-32 overflow-hidden"
     >
-      {/* Background Image - Light & Airy */}
-      <div className="absolute inset-0 z-0 select-none pointer-events-none">
-        <div ref={imageRef} className="w-full h-full relative">
-          <img
-            src="/hero-1.webp"
-            alt="Interior Design"
-            // @ts-ignore
-            fetchpriority="high"
-            loading="eager"
-            className="w-full h-full object-cover opacity-90" // High opacity for that bright look
-          />
-          {/* Subtle white gradient overlay to ensure text readability if needed, matches reference 'bright' look */}
-          <div className="absolute inset-0 bg-gradient-to-b from-white/30 via-transparent to-white/30 mix-blend-overlay" />
+      {/* Abstract Background Elements */}
+      <div className="absolute top-0 right-0 w-2/3 h-full bg-wood-light/10 -skew-x-12 translate-x-1/4 z-0" />
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-gold/5 rounded-full blur-[100px] z-0" />
+
+      <div className="container-custom px-6 lg:px-16 w-full h-full relative z-10">
+        <div className="grid lg:grid-cols-12 gap-12 h-full items-center">
+
+          {/* Left Column: Typography */}
+          <div className="lg:col-span-7 flex flex-col justify-center items-start space-y-2 lg:space-y-6">
+            <div className="overflow-hidden">
+              <p className={`font-sans text-gold font-bold tracking-[0.3em] uppercase text-sm md:text-base mb-4 opacity-0 ${isLoaded ? 'animate-fade-up opacity-100' : ''}`} style={{ animationDelay: '0.2s' }}>
+                Est. 2024 • Vizag & Hyderabad
+              </p>
+            </div>
+
+            <div className="relative">
+              <h1 className={`font-display font-medium text-[15vw] lg:text-[10vw] leading-[0.9] tracking-tighter text-wood-darkest opacity-0 ${isLoaded ? 'animate-slide-left-reveal opacity-100' : ''}`} style={{ animationDelay: '0.4s' }}>
+                MVL
+              </h1>
+              <h1 className={`font-display font-medium text-[15vw] lg:text-[10vw] leading-[0.9] tracking-tighter text-wood-darkest ml-12 lg:ml-24 opacity-0 ${isLoaded ? 'animate-slide-left-reveal opacity-100' : ''}`} style={{ animationDelay: '0.6s' }}>
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-wood-darkest to-wood-medium">INTERIO</span>
+              </h1>
+            </div>
+
+            <p className={`font-sans text-muted-foreground text-lg md:text-xl max-w-lg mt-8 leading-relaxed opacity-0 ${isLoaded ? 'animate-fade-up opacity-100' : ''}`} style={{ animationDelay: '0.8s' }}>
+              Crafting affordable premium interiors that tell your story. Transforming spaces into timeless experiences.
+            </p>
+
+            <div className={`pt-8 opacity-0 ${isLoaded ? 'animate-fade-up opacity-100' : ''}`} style={{ animationDelay: '1.0s' }}>
+              <button
+                onClick={() => {
+                  const videosSection = document.getElementById('videos');
+                  if (videosSection) {
+                    videosSection.scrollIntoView({ behavior: 'smooth' });
+                  }
+                }}
+                className="group relative px-8 py-4 bg-wood-darkest text-white overflow-hidden rounded-full transition-all hover:w-full min-w-[200px]"
+              >
+                <span className="relative z-10 font-bold tracking-widest uppercase text-sm group-hover:text-gold transition-colors block text-center">View Our Work</span>
+                <div className="absolute inset-0 bg-wood-medium transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500" />
+              </button>
+            </div>
+          </div>
+
+          {/* Right Column: Featured Image Card */}
+          <div className="lg:col-span-5 relative h-[50vh] lg:h-[80vh] flex items-center justify-center">
+            <div className={`relative w-full h-full rounded-[2rem] overflow-hidden shadow-strong transform transition-all duration-1000 ${isLoaded ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'}`} style={{ transitionDelay: '0.5s' }}>
+              <img
+                src="/residential/GROND FLOOR DRAWING ROOM.webp"
+                alt="Modern Interior"
+                className="w-full h-full object-cover scale-110 hover:scale-100 transition-transform duration-[2s]"
+              />
+
+              {/* Floating Badge */}
+              <div className="absolute top-8 right-8 bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-xl text-white">
+                <p className="text-xs font-bold uppercase tracking-wider mb-1">Featured</p>
+                <p className="font-display text-lg">Panorama Hills</p>
+              </div>
+            </div>
+
+            {/* Decorative Element behind image */}
+            <div className="absolute -z-10 -bottom-12 -left-12 w-full h-full border-2 border-gold/30 rounded-[2rem] hidden lg:block" />
+          </div>
+
         </div>
-      </div>
-
-      {/* Content Container */}
-      <div className="relative z-10 w-full h-full flex flex-col justify-center container-custom px-4 lg:px-16">
-
-        {/* Top Text "SREE" */}
-        <div className="relative text-center md:text-left">
-          <h1
-            ref={text1Ref}
-            className="font-display font-medium text-[25vw] md:text-[18vw] leading-[0.8] tracking-tighter text-wood-darkest mix-blend-hard-light"
-          >
-            SREE
-          </h1>
-        </div>
-
-        {/* Bottom Text "COMFORTABLES" - Staggered Right */}
-        <div className="relative text-center md:text-right mt-2 md:mt-0">
-          <h1
-            ref={text2Ref}
-            className="font-display font-medium text-[12vw] md:text-[10vw] lg:text-[8.5vw] leading-[0.8] tracking-tighter text-wood-darkest mix-blend-hard-light inline-block whitespace-nowrap"
-          >
-            COMFORTABLES
-          </h1>
-        </div>
-
-        {/* Mobile Specific Subtext (since button is hidden on mobile often, or just to add context) */}
-        <div className="lg:hidden absolute bottom-24 left-0 right-0 flex justify-center text-center z-50">
-          <button
-            onClick={() => {
-              const element = document.querySelector('#our-works');
-              if (element) {
-                element.scrollIntoView({ behavior: 'smooth' });
-              }
-            }}
-            className="bg-black text-white px-8 py-3 w-auto uppercase tracking-widest text-xs font-bold hover:bg-wood-dark transition-colors"
-          >
-            Explore Works
-          </button>
-        </div>
-
       </div>
     </section>
   );

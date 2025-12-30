@@ -54,10 +54,10 @@ const CTASection = () => {
         className="absolute inset-0 z-0 will-change-transform scale-110"
       >
         <img
-          src={project2}
+          src="/residential/IMG_4277.webp"
           alt="Interior Design"
           loading="lazy"
-          className="w-full h-[120%] object-cover brightness-[0.4]"
+          className="w-full h-[120%] object-cover brightness-[0.35]"
         />
       </div>
 
@@ -65,16 +65,16 @@ const CTASection = () => {
       <div className="relative z-10 container-custom px-4 text-center">
         <div ref={contentRef} className="opacity-0">
           <div className="inline-block border border-gold/30 rounded-full px-6 py-2 mb-8 backdrop-blur-sm bg-black/20">
-            <span className="text-gold uppercase tracking-[0.2em] text-xs font-bold">Start Your Journey</span>
+            <span className="text-gold uppercase tracking-[0.2em] text-xs font-bold">Your Space, Reimagined</span>
           </div>
 
           <h2 className="font-display text-5xl md:text-7xl lg:text-8xl text-cream mb-8 leading-tight">
-            Ready to <br />
-            <span className="italic font-light text-gold-light">Transform?</span>
+            Design that <br />
+            <span className="italic font-light text-gold-light">Speaks Quality</span>
           </h2>
 
           <p className="text-white/70 text-lg md:text-xl max-w-xl mx-auto mb-12 font-light leading-relaxed">
-            Join us in creating a space that tells your unique story. Experience the perfect blend of luxury and comfort.
+            From modest apartments to expansive villas, we bring affordable premium design to every home.
           </p>
         </div>
       </div>

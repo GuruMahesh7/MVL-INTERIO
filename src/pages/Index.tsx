@@ -6,6 +6,7 @@ import HeroSection from '@/components/HeroSection';
 const AboutSection = lazy(() => import('@/components/AboutSection'));
 const TestimonialsSection = lazy(() => import('@/components/TestimonialsSection'));
 const CollectionsSection = lazy(() => import('@/components/CollectionsSection'));
+const VideoSection = lazy(() => import('@/components/VideoSection'));
 const OurWorksSection = lazy(() => import('@/components/OurWorksSection'));
 const CTASection = lazy(() => import('@/components/CTASection'));
 const ContactSection = lazy(() => import('@/components/ContactSection'));
@@ -21,8 +22,9 @@ const Index = () => {
 
       <Suspense fallback={<div className="h-20 bg-cream" />}>
         <AboutSection />
-        <TestimonialsSection />
-        <CollectionsSection onCategorySelect={setSelectedCategory} />
+        <CollectionsSection />
+        <VideoSection />
+        {/* Gallery Section still available but secondary to Videos */}
         <OurWorksSection selectedCategory={selectedCategory} setSelectedCategory={setSelectedCategory} />
         <CTASection />
         <ContactSection />

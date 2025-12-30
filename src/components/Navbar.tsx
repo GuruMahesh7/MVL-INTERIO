@@ -1,184 +1,118 @@
 import { useState, useEffect } from 'react';
-import Menu from 'lucide-react/dist/esm/icons/menu';
-import X from 'lucide-react/dist/esm/icons/x';
-import ArrowUpRight from 'lucide-react/dist/esm/icons/arrow-up-right';
-import Instagram from 'lucide-react/dist/esm/icons/instagram';
-
-const navLinks = [
-  { name: 'Home', href: '#home' },
-  { name: 'About', href: '#about' },
-  {
-    name: 'Our Expertise', href: '#testimonials'
-  },
-  { name: 'Our Works', href: '#our-works' },
-  { name: 'Contact', href: '#contact' },
-];
+import { Menu, X, Instagram, Phone } from 'lucide-react';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [lastScrollY, setLastScrollY] = useState(0);
 
   useEffect(() => {
     const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-
-      // Update scrolled state
-      setScrolled(currentScrollY > 50);
-
-      // Hide navbar logic
-      if (!isOpen) {
-        if (currentScrollY > lastScrollY && currentScrollY > 150) {
-          setHidden(true);
-        } else {
-          setHidden(false);
-        }
-      }
-
-      setLastScrollY(currentScrollY);
+      setScrolled(window.scrollY > 50);
     };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [lastScrollY, isOpen]);
+  }, []);
 
-  const scrollToSection = (href: string) => {
-    // Manually handle smooth scroll if not using Link/Router
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-    setIsOpen(false);
-  };
-
-  // Lock body scroll when mobile menu is open
-  useEffect(() => {
-    if (isOpen) {
-      setHidden(false);
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-    return () => {
-      document.body.style.overflow = 'unset';
-    };
-  }, [isOpen]);
-
-  const isDarkText = scrolled && !isOpen;
+  const navLinks = [
+    { name: 'Home', href: '#home' },
+    { name: 'About', href: '#about' },
+    { name: 'Services', href: '#services' },
+    { name: 'Videos', href: '#videos' }, /* Replaced Portfolio with Videos as a suitable place */
+    { name: 'Contact', href: '#contact' },
+  ];
 
   return (
     <>
-      <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 transform ${hidden ? '-translate-y-full' : 'translate-y-0'
-          } ${isOpen
-            ? 'py-6 bg-transparent'
-            : scrolled
-              ? 'py-4 bg-[#FAF9F6]/90 backdrop-blur-md border-b border-black/5 shadow-sm'
-              : 'py-6 bg-gradient-to-b from-[#2A2522]/90 via-[#2A2522]/50 to-transparent'
-          }`}
-      >
-        <div className="container-custom flex items-center justify-between px-6 lg:px-16">
+      {/* Floating Navbar Container */}
+      <nav className="fixed top-6 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none">
+
+        {/* The Navbar Pill */}
+        <div className={`pointer-events-auto bg-wood-darkest/95 backdrop-blur-lg text-white rounded-full transition-all duration-500 shadow-strong border border-white/10 flex items-center justify-between
+          ${scrolled ? 'py-3 px-6 w-[90%] md:w-auto gap-4 md:gap-8' : 'py-4 px-8 w-[95%] md:w-auto gap-8 md:gap-16'}
+        `}>
+
           {/* Logo */}
-          <a
-            href="#home"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToSection('#home');
-            }}
-            className="relative z-50 group"
-          >
-            <div className={`font-display text-lg md:text-xl font-bold tracking-tighter transition-colors duration-300 ${isDarkText ? 'text-wood-darkest' : 'text-white'}`}>
-              SreeComfortables <span className="text-gold">.Pvt .Ltd</span>
-            </div>
+          <a href="#" className="font-display font-bold text-xl md:text-2xl tracking-tighter hover:text-gold transition-colors whitespace-nowrap">
+            MVL <span className="text-gold">.</span>
           </a>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-8">
+          {/* Desktop Links */}
+          <div className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection(link.href);
-                }}
-                className={`group relative text-sm uppercase tracking-wider font-bold transition-colors duration-300 overflow-hidden ${isDarkText ? 'text-wood-darkest hover:text-gold' : 'text-white/90 hover:text-white'
-                  }`}
+                className="text-sm font-medium uppercase tracking-widest text-white/70 hover:text-white hover:text-gold transition-colors relative group"
               >
-                <div className="relative overflow-hidden">
-                  <span className="block transition-transform duration-300 group-hover:-translate-y-full">
-                    {link.name}
-                  </span>
-                  <span className="absolute top-0 left-0 block translate-y-full transition-transform duration-300 group-hover:translate-y-0 text-gold">
-                    {link.name}
-                  </span>
-                </div>
+                {link.name}
+                <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-gold transition-all duration-300 group-hover:w-full" />
               </a>
             ))}
+          </div>
 
-            {/* Instagram Badge */}
+          {/* Right Actions */}
+          <div className="hidden md:flex items-center gap-4">
             <a
-              href="https://www.instagram.com/sree_comfortables"
+              href="https://www.instagram.com/mvlinterio/?igsh=MW5tbXM0MzkyM3dvNA%3D%3D#"
               target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-300 bg-wood-darkest text-white border border-wood-medium/20 hover:bg-wood-dark shadow-md hover:shadow-lg"
+              rel="noreferrer"
+              className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-gold hover:border-gold hover:text-wood-darkest transition-all"
             >
               <Instagram size={18} />
-              <span className="text-xs font-bold uppercase tracking-widest">Follow Us</span>
+            </a>
+            <a
+              href="#contact"
+              className={`bg-gold text-wood-darkest px-6 py-2 rounded-full font-bold text-xs uppercase tracking-widest hover:bg-white transition-colors
+                 ${scrolled ? 'hidden lg:block' : 'block'}
+               `}
+            >
+              Let's Talk
             </a>
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Menu Toggle */}
           <button
-            className={`lg:hidden relative z-50 p-2 transition-colors duration-300 ${isDarkText ? 'text-wood-darkest' : 'text-white'}`}
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle menu"
+            className="md:hidden text-white p-1"
+            onClick={() => setIsOpen(true)}
           >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
+            <Menu size={24} />
           </button>
         </div>
       </nav>
 
-      {/* Mobile Menu Overlay - CSS Transition based */}
+      {/* Mobile Menu Overlay */}
       <div
-        className={`fixed inset-0 z-40 bg-[url('/menu.jpg')] bg-cover bg-center flex flex-col justify-center items-center transition-all duration-500 ease-in-out ${isOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'
-          }`}
+        className={`fixed inset-0 z-[60] bg-wood-darkest/98 backdrop-blur-xl transition-all duration-500 flex flex-col justify-center items-center gap-8
+          ${isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}
+        `}
       >
-        {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-black/70" />
+        <button
+          className="absolute top-8 right-8 text-white/50 hover:text-white transition-colors"
+          onClick={() => setIsOpen(false)}
+        >
+          <X size={32} />
+        </button>
 
-        <div className="relative z-10 flex flex-col gap-6 text-center items-center">
-          {navLinks.map((link, index) => (
+        <div className="text-center space-y-6">
+          {navLinks.map((link, i) => (
             <a
               key={link.name}
               href={link.href}
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection(link.href);
-              }}
-              style={{ transitionDelay: `${index * 100}ms` }}
-              className={`font-display text-4xl font-medium text-white hover:text-gold transition-all duration-500 relative flex items-center justify-center group transform ${isOpen ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
-                }`}
+              onClick={() => setIsOpen(false)}
+              className="block font-display text-4xl md:text-5xl text-white hover:text-gold transition-colors"
+              style={{ transitionDelay: `${i * 100}ms` }}
             >
               {link.name}
-              <ArrowUpRight
-                className="absolute left-full ml-4 opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-gold"
-                size={32}
-              />
             </a>
           ))}
+        </div>
 
-          <a
-            href="https://www.instagram.com/sree_comfortables"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ transitionDelay: '500ms' }}
-            className={`mt-8 flex items-center gap-3 px-6 py-3 rounded-full bg-wood-darkest text-white border border-wood-medium/20 hover:bg-wood-dark transition-all duration-500 shadow-md hover:shadow-lg transform ${isOpen ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
-              }`}
-          >
-            <Instagram size={20} />
-            <span className="text-sm font-bold uppercase tracking-widest">Follow Us</span>
+        <div className="flex gap-6 mt-8">
+          <a href="https://www.instagram.com/mvlinterio/?igsh=MW5tbXM0MzkyM3dvNA%3D%3D#" target="_blank" rel="noreferrer" className="p-3 rounded-full bg-white/5 hover:bg-gold hover:text-wood-darkest transition-all">
+            <Instagram size={24} />
+          </a>
+          <a href="#" className="p-3 rounded-full bg-white/5 hover:bg-gold hover:text-wood-darkest transition-all">
+            <Phone size={24} />
           </a>
         </div>
       </div>
